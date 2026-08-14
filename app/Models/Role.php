@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Role extends Model
+{
+    protected $fillable = [
+        'name',
+        'menu_access',
+    ];
+
+    protected $casts = [
+        'menu_access' => 'array',
+    ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
+}
